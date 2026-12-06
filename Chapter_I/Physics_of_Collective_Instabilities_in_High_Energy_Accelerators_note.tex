@@ -1,0 +1,1564 @@
+\documentclass[14pt,a4paper]{extreport}
+
+% ============================================================
+% Font
+% ============================================================
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{newtxmath}
+
+% ============================================================
+% Paragraph
+% ============================================================
+\usepackage{indentfirst}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+% ============================================================
+% Layout
+% ============================================================
+\usepackage[
+a4paper,
+left=2.5cm,
+right=2.5cm,
+top=2.8cm,
+bottom=2.5cm
+]{geometry}
+
+% ============================================================
+% Packages
+% ============================================================
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{physics}
+\usepackage{siunitx}
+\usepackage{comment}
+\usepackage{titlesec}
+
+% ============================================================
+% Hyperref
+% ============================================================
+\usepackage[
+colorlinks=true,
+linkcolor=blue,
+urlcolor=blue,
+citecolor=blue
+]{hyperref}
+
+% ============================================================
+% Chapter style
+% ============================================================
+\titleformat{\chapter}[display]
+{\normalfont\bfseries}
+{\large\chaptername\ \thechapter}
+{0.4em}
+{\Large}
+
+\titlespacing*{\chapter}
+{0pt}
+{0pt}
+{2em}
+
+% ============================================================
+% Section style
+% ============================================================
+\titleformat{\section}
+{\normalfont\bfseries\large}
+{\thesection}
+{1em}
+{}
+
+\titlespacing*{\section}
+{0pt}
+{1.5em}
+{0.8em}
+
+% ============================================================
+% Subsection style
+% ============================================================
+\titleformat{\subsection}
+{\normalfont\bfseries\normalsize}
+{\thesubsection}
+{1em}
+{}
+
+% ============================================================
+% siunitx
+% ============================================================
+\sisetup{
+round-mode=places,
+table-number-alignment=center,
+table-text-alignment=center,
+detect-all,
+parse-numbers=false
+}
+
+% ============================================================
+% Bibliography
+% ============================================================
+\usepackage[
+backend=biber,
+style=gb7714-2015,
+citestyle=gb7714-2015
+]{biblatex}
+
+\addbibresource{ref.bib}
+
+% ============================================================
+% Listings
+% ============================================================
+\lstset{
+basicstyle=\ttfamily\small,
+commentstyle=\color{gray},
+keywordstyle=\color{blue},
+stringstyle=\color{red},
+breaklines=true,
+numbers=left,
+numberstyle=\tiny\color{gray},
+frame=shadowbox,
+rulesepcolor=\color{gray},
+showstringspaces=false
+}
+
+% ============================================================
+% Title
+% ============================================================
+\title{
+{\fontsize{20pt}{26pt}\selectfont\bfseries
+Note for the
+\textit{Physics of Collective Instabilities in High Energy Accelerators}}
+}
+
+\author{
+{\large\bfseries Zeyuan Meng}\\[0.5em]
+\href{mailto:zymeng1003@gmail.com}{zymeng1003@gmail.com}\\[0.5em]
+University of Science and Technology of China
+}
+
+\date{}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\maketitle
+
+\begin{center}
+
+\small
+
+This note aims to solve all the exercises in the book
+\textit{Physics of Collective Instabilities in High Energy Accelerators},
+following the conventions of the original book and using SI units
+throughout\cite{chao1993physics}. Simulation codes and some complicated integral calculations here are with the help with ChatGPT.
+
+\vspace{0.8em}
+
+Last updated: December 7th, 2026
+
+\end{center}
+
+% ============================================================
+% Contents
+% ============================================================
+
+\clearpage
+
+\begingroup
+\small
+\linespread{1.15}\selectfont
+\tableofcontents
+\endgroup
+
+\clearpage
+
+% ============================================================
+% Main
+% ============================================================
+
+\chapter{Introduction}
+
+\section{Direct Space-Charge Transverse Tune Shift of a Round Gaussian Beam}
+\label{ex1.1}
+Derive an expression for $\Delta\nu$ for a round Gaussian coasting beam with rms transverse size $\sigma$.
+Consider small oscillation amplitudes.
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+\begin{equation}\label{1.1}
+\nabla \cdot \vec{E} =  \frac{\rho}{\epsilon_0} \longrightarrow 2 \pi r E_r =\frac{1}{\epsilon_0} \iint_{S} \rho(r) dS
+\end{equation}
+where,
+\begin{equation}\label{1.2}
+\rho(r)=\frac{N_p e}{2 \pi R} \frac{1}{2 \pi \sigma^2}e^{-\frac{r^2}{2 \sigma^2}}
+\end{equation}
+where $N_p$ is the total particle number of the beam and R is the radius of the accelerator, thus
+\begin{equation}\label{1.3}
+\iint_{S}\rho(r')dS = \int_{0}^{2 \pi}\int_{0}^{r}\frac{N_p e}{2 \pi R} \frac{1}{2 \pi \sigma^2}e^{-\frac{r'^2}{2 \sigma^2}} r' dr' d\theta
+\end{equation}
+\begin{equation}\label{1.4}
+2 \pi r E_r = \frac{N_p e}{2 \pi R} (1-e^{-\frac{r^2}{2\sigma^2}})\frac{1}{\epsilon_0}
+\end{equation}
+with the small oscillation amplitudes assumption: $r/\sigma \ll 1$
+\begin{equation}\label{1.5}
+E_r = \frac{N_p}{2 \pi R} \frac{1}{2 \pi} \frac{1}{\epsilon_0} \frac{e r}{2\sigma^2} \triangleq \lambda \frac{1}{4 \pi \epsilon_0}\frac{e r}{\sigma^2}
+\end{equation}
+where $\lambda = \frac{N_p}{2 \pi R}$ is the line density of the particles. For the magnetic field $B_{\theta}$,
+\begin{equation}\label{1.6}
+\nabla \cross \vec{B} = \mu_0 \vec{J} \longrightarrow 2 \pi r B_{\theta} = \mu_0 \iint_{S} J(r) dS
+\end{equation}
+\begin{equation}\label{1.7}
+2 \pi r B_{\theta} = \mu_0 \lambda \frac{er^2}{2 \sigma^2} \beta c
+\end{equation}
+where, $\beta c$ is the velocity of the particle, thus
+\begin{equation}\label{1.8}
+B_{\theta} = \lambda \frac{\mu_0}{4 \pi}\frac{er}{\sigma^2} \beta c = \frac{\beta E_r}{c}
+\end{equation}
+\begin{equation}\label{1.9}
+F_r = e(E_r - \beta c B_{\theta}) = e E_r (1-\beta^2) = \frac{e E_r}{\gamma^2}
+\end{equation}
+where, $\gamma$ is the relativistic factor.
+\begin{equation}\label{1.10}
+y''+(\frac{\nu_{y0}}{R})^2y = \frac{e E_r|_{x=0,y}}{\gamma^2} \frac{1}{\gamma m \beta^2 c^2} = \frac{1}{4 \pi \epsilon_0}\frac{e^2 \lambda}{\sigma^2} \frac{1}{\gamma^3 m \beta^2 c^2} y
+\end{equation}
+The vertical tune shift is 
+\begin{equation}\label{1.11}
+\Delta \nu_y = - \frac{\lambda r_0 R^2}{2 \nu_{y0}\sigma^2 \beta^2 \gamma^3}
+\end{equation}
+where, $r_0=\frac{1}{4 \pi \epsilon_0}\frac{e^2}{mc^2}$ is the classic particle radius and the horizontal tune shift is the similar to the vertical one.
+
+For a beam with uniform transverse distribution, the tune shift (at the radius a) is
+\begin{equation}\label{1.12}
+\Delta \nu_y = - \frac{\lambda r_0 R^2}{\nu_{y0} a^2 \beta^2 \gamma^3}
+\end{equation}
+just simply replace the $\sqrt{2} \sigma$ with the  uniform distribution radius a.
+\\
+From here, we can roughly give a threshold for the transverse space charge effects in terms of beam current $I =e\lambda \beta c$ ($|\Delta \nu| < \nu_0$)
+\begin{equation}\label{1.13}
+I<\frac{2ec\beta^2\gamma^2 \epsilon_n}{r_0 \beta_y}
+\end{equation}
+
+where, $ \epsilon_n = \gamma \beta \sigma^2 / \beta_y $ (or $\epsilon_n = \gamma \beta a^2 / 2 \beta_y $) is the normalized emittance and $ 2 \pi \beta_y $ is the average betatron wavelength in the accelerator.
+
+
+
+
+
+\newpage
+\section{Indirect Space Charge Tune Shift in the Horizontal direction}
+\label{ex1.2}
+From this book, we can see the vertical tune shift resulting from the direct and indirect space charge effetcs.
+We need to derive the horizontal tune shift with the same geometry. The total vertical tune shift (direct and indirect) is given here:
+\begin{equation}\label{1.14}
+\Delta \nu_y = -\frac{\lambda r_0 R^2}{\nu_{y0} \beta^2 \gamma}(\frac{1}{a^2 \gamma^2}+\frac{\pi^2}{24h^2}+\frac{\pi^2 \beta^2}{12g^2})
+\end{equation}
+\\
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/1_2.png}
+    \caption{Details of the ex1.2\cite{chao1993physics}}
+    \label{ex_1_2}
+\end{figure}
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+If the particle has a small offset x in horizontal direction ($|x| \ll h$), we can calculate the $E_x$ first:
+\begin{equation}\label{1.15}
+E_x = 2 \cdot \frac{1}{4 \pi \epsilon_0} 2 \lambda e \left(-\frac{x}{(2h)^2+x^2} + \frac{x}{(4h)^2+x^2} - \frac{x}{(6h)^2+x^2} + \cdots\right)
+\end{equation}
+For $|x| \ll h$, this gives, to the first order in x:
+\begin{equation}\label{1.16}
+E_x \approx \frac{1}{4 \pi \epsilon_0} \frac{\lambda e}{h^2}x\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2} = -\frac{1}{4 \pi \epsilon_0} \frac{\pi^2}{12}\frac{\lambda e}{h^2}x
+\end{equation}
+Similarly, we can get the $B_y$ as follows:
+\begin{equation}\label{1.17}
+B_y = 2 \cdot \frac{\mu_0}{4 \pi} 2\lambda e \beta c \left(\frac{x}{(2g)^2+x^2} + \frac{x}{(4g)^2+x^2} + \frac{x}{(6g)^2+x^2} + \cdots\right)
+\end{equation}
+For $|x| \ll g$, this gives, to the first order in x:
+\begin{equation}\label{1.18}
+B_y \approx \frac{\mu_0}{4 \pi} \frac{\lambda e \beta c}{g^2}x\sum_{n=1}^{\infty} \frac{1}{n^2}=\frac{\mu_0}{4 \pi} \frac{\pi^2}{6}\frac{\lambda e \beta c}{g^2}x
+\end{equation}
+For the Lorentz Force in the horizontal direction $F_x = e (E_x - \beta c B_y)$ and combine it with the direct space charge force, we can derive the horizontal tune shift:
+\begin{equation}\label{1.19}
+\Delta \nu_x = -\frac{\lambda r_0 R^2}{\nu_{x0} \beta^2 \gamma}\left(\frac{1}{a^2 \gamma^2} - \frac{\pi^2}{24h^2} - \frac{\pi^2 \beta^2}{12 g^2}\right)
+\end{equation}
+Besides, there is a much simpler method to derive the $E_x$ and $B_y$ by using $\nabla \cdot \vec{E} = 0$ and $\nabla \cross \vec{B} = 0$ in the source-free space.
+\par
+It is worth noting that the analyses in ex1.1 and ex1.2 are both under the condition of coasting beam. If we want to estimate the detuing effetcs in bunched beam, we can simply substitute the $\lambda$ with $\hat{\lambda}$, which is the maximum line density of the beam.
+Besides, we use a simplified geometry with only two parallel plates. For more complicated geometry, potentially larger tune shift will be induced.\cite{laslett1963brookhaven}
+\par
+In the case of there is a boundary, the maximum electric field is still obtianed by replacing $\lambda$ by $\hat{\lambda}$, but the calculation of magnetic field is more involved. 
+We need to decompose the current into "dc" component $\bar{\lambda}$ and "ac" component $\tilde{\lambda}$, where the skin depth of $\bar{\lambda}$, $\delta_{skin,dc}$ is much largee than the vacuum chamber pipe wall thickness, while the skin depth of the "ac" component $\tilde{\lambda}$ is much smaller than the vacuum chamber pipe thickness.
+\par
+The boundary condition at $y=\pm g$ can be applied to $\bar{\lambda}$ and the boundary condition for $\tilde{\lambda}$ is that for magnetic field is parallel to the vacuum chamber wall at $= \pm h$. The corresponding image current is shown in the plot c of the FIG.~\ref{ex_1_2}
+We simply give the results below:
+\begin{equation}\label{1.20}
+\Delta \nu_y = -\frac{r_0 R^2}{\nu_{y0} \beta^2 \gamma} \left[\frac{1}{\gamma^2}\left(\frac{1}{a^2}+\frac{\pi^2}{24h^2}\right)\hat{\lambda} + \beta^2 \left(\frac{\pi^2}{24h^2} + \frac{\pi^2}{12g^2}\right)\bar{\lambda}\right]
+\end{equation}
+\begin{equation}\label{1.21}
+\Delta \nu_x = -\frac{r_0 R^2}{\nu_{x0} \beta^2 \gamma} \left[\frac{1}{\gamma^2}\left(\frac{1}{a^2}-\frac{\pi^2}{24h^2}\right)\hat{\lambda} - \beta^2 \left(\frac{\pi^2}{24h^2} + \frac{\pi^2}{12g^2}\right)\bar{\lambda}\right]
+\end{equation}
+where $\bar{\lambda}$ is the average beam density and $\tilde{\lambda}$ as $\hat{\lambda}-\bar{\lambda}$.
+\par Some illustration:
+\begin{equation}\label{1.22}
+\begin{aligned}
+F &= F_{direct}(\propto \frac{1}{\gamma^2} \hat{\lambda}y) + F_{E,image}(\propto \frac{1}{h^2} \hat{\lambda}y) \\
+&\quad {}+ F_{B,dc}(\propto \frac{\beta^2}{g^2}\bar{\lambda}y) + F_{B,ac}(\propto \frac{\beta^2}{h^2}(\hat{\lambda}-\bar{\lambda})y)
+\end{aligned}
+\end{equation}
+
+
+
+
+
+
+\newpage
+\section{Transverse Space Charge Force with a Certain r Distribution}
+\label{ex1.3}
+Consider a transverse distribution that is not $\delta(r-a)$ but a general distribution $n(r)$:
+\begin{equation}\label{1.23}
+\rho_m = \frac{2 I_m}{1+\delta_{m0}}\lambda(s-\beta c t)n(r)\cos m\theta
+\end{equation}
+with the normalization $\int_{0}^{+\infty}2 \pi r^{m+1} n(r) dr = 1$ and $N_p I_m = \int\rho_m r^m \cos m\theta dV$ the mth moment ($dV=rdr d\theta ds$).
+\par
+We want to derive the $\vec{F}_{\perp}$ and besides, in particular, for a uniform disk distribution with $n(r) = \text{constant}$ for $r<a$, and the force inside the beam region ($r<a$).
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+Starting from the description of the distribution, assuming we have a charge q at $(r=a, \theta=0)$, and the radius of the round vacuum chamber is b, we can simply get the distribution:
+\begin{equation}\label{1.24}
+\rho = q \delta(x-a) \delta(y) \delta(s-\beta c t) = \frac{q}{a} \delta(r-a) \delta_{2 \pi}(\theta) \delta(s-\beta c t)
+\end{equation}
+where, the factor $\frac{1}{a}$ is the Jacobian of the transformation from $(x,y)$ to $(r,\theta)$ and the $\delta_{2}\pi = \sum_{k \in \mathbb{Z}} \delta(\theta - 2\pi k)$ is the periodic delta function with period $2 \pi$.
+Then, we can expand the $\delta_{2 \pi}(\theta)$ into Fourier series:
+\begin{equation}\label{1.25}
+\delta_{2 \pi}(\theta) = \frac{1}{2 \pi} + \frac{1}{\pi}\sum_{m=1}^{\infty} \cos m\theta = \sum_{m=0}^{\infty} \frac{1}{(1+\delta_{m0})\pi} \cos m\theta
+\end{equation}
+Immediately, we can decompose the distribution into a series of azimuthal multipoles:
+\begin{equation}\label{1.26}
+\rho = \sum_{m=0}^{\infty} \rho_m = \sum_{m=0}^{\infty} \frac{q}{(1+\delta_{m0})\pi a} \delta(r-a) \delta(s-\beta c t) \cos m\theta
+\end{equation}
+For a beam , we can simply change the q into the line density $\lambda(s-\beta c t)$ and the $\delta(r-a)$ into a general distribution $n(r)$, thus we can get the general expression of the distribution. As for the mth moment $I_m$, we can derive it by:
+\begin{equation}\label{1.27}
+N_p I_m = \int \rho_m r^m \cos m\theta dV
+\end{equation}
+Now back to the question, we can see the normalization condition comes from:
+\begin{equation}\label{1.28}
+\begin{aligned}
+N_p I_m &= \int \rho_m r^m \cos m\theta dV \\
+&= I_m \int \lambda(s-\beta c t) ds \int_{0}^{+\infty} 2 \pi r^{m+1} n(r) dr
+\end{aligned}
+\end{equation}
+where, $N_p = \int \lambda(s- \beta c t) ds$ is the total particle number of the beam. At this time, we can begin the calculation of the fields. From $\nabla \cross \vec{E} = -\frac{\partial \vec{B}}{\partial t}$, $\vec{B}=\nabla \cross \vec{A}$, we can derive:
+\begin{equation}\label{1.29}
+\vec{E}_m= -\nabla \phi_m - \frac{\partial \vec{A}_m}{\partial t} = -\nabla \phi_m + \beta c \frac{\partial \vec{A}_m}{\partial \zeta}
+\end{equation}
+where, $\zeta$ is denoted as $s-\beta c t$. With the Maxwell's equations, when applying $\nabla \cdot$ to the above equation, we can get:
+\begin{equation}\label{1.30}
+(\nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2})\phi_m = -\frac{\rho_m}{\epsilon_0}
+\end{equation}
+when applying $\frac{\partial}{\partial t}$ to that equation, we can get:
+\begin{equation}\label{1.31}
+(\nabla^2 - \frac{1}{c^2}\frac{\partial^2}{\partial t^2})\vec{A}_m = -\mu_0 \vec{J}_m = - \mu_0 \beta c \rho_m \hat{s}
+\end{equation}
+thus we have:
+\begin{equation}\label{1.32}
+\vec{J}_m = \beta  \frac{\phi_m}{c} \hat{s}
+\end{equation}
+thus, we can see $E_s=0$ when considering changing the derivate with t to the derivate with $\zeta$ and with the ultrarelativistic assumption, besides, the Lorentz gauge is taken into account.
+Furthermore, simply consider the Possion equation in the cylindrical coordinate ($\rho_m = 0$ when $r \neq a$) and proper boundary conditions ($r=a$ at the infinitesimally thin mth multipole loop and $r=b$ at the round chamber wall), we can get the transverse electric fields as the result from an infinitesimally thin mth multipole loop:
+\begin{equation}\label{1.33}
+\begin{aligned}
+\vec{E}_{m, \perp} &= \frac{1}{4 \pi \epsilon_0} \frac{2 I_m}{1 + \delta_{m0}} \lambda(s-\beta c t)
+\\
+&\quad{}\times\begin{cases}
+\displaystyle
+\left(\frac{1}{b^{2m}}-\frac{1}{a^{2m}}\right)
+r^{m-1}
+\left(\hat{r}\cos m\theta-\hat{\theta}\sin m\theta\right)
+\\[1em]
+\begin{aligned}
+&\frac{1}{r^{m+1}}
+\left(\hat{r}\cos m\theta+\hat{\theta}\sin m\theta\right) \\
+&\quad {}+\frac{r^{m-1}}{b^{2m}}
+\left(\hat{r}\cos m\theta-\hat{\theta}\sin m\theta\right)
+\end{aligned}
+\end{cases}
+\end{aligned}
+\end{equation}
+where the two entries are denoted for $0<r<a$ and $a<r<b$ respectively. For simplicity, we define
+\begin{equation}\label{1.34}
+\vec{u}_{+}=\hat{r}\cos m\theta+\hat{\theta}\sin m\theta
+\end{equation}
+and
+\begin{equation}\label{1.35}
+\vec{u}_{-}=\hat{r}\cos m\theta-\hat{\theta}\sin m\theta
+\end{equation}
+Up to now, we can get the transverse electric fields from single mth multipole loop, and we can solve the question by integrating the $dI_m(r')$:
+\begin{equation}\label{1.36}
+dI_m(r') = 2 \pi I_m r'^{m+1} n(r') dr'
+\end{equation}
+where, $r'$ is the radius of the infinitesimally thin mth multipole loop. Changing the $a$ in the above expression of $\vec{E}_{m, \perp}$ to $r'$ and integrating it from $0$ to $\infty$ (or b), we can get the final result of the transverse electric fields:
+\begin{equation}\label{1.37}
+\begin{aligned}
+\vec{E}_{m,\perp}
+&= \frac{1}{4\pi\epsilon_0}
+   \frac{2I_m}{1+\delta_{m0}}
+   \lambda(s-\beta ct)
+\\
+&\quad\times\Biggl\{
+   \vec{u}_{+}
+   \frac{1}{r^{m+1}}
+   \int_0^r 2\pi r'^{m+1}n(r')\,dr'
+\\
+&\qquad {}+\vec{u}_{-}r^{m-1}
+   \left[
+   \frac{1}{b^{2m}}
+   -\int_r^\infty \frac{2\pi n(r')}{r'^{m-1}}\,dr'
+   \right]
+   \Biggr\}
+\end{aligned}
+\end{equation}
+Besides, due to $\nabla \cross \vec{E} = -\frac{\partial \vec{B}}{\partial t}$, changing t into $\zeta$ with the ultrarelativistic limit, we can have:
+\begin{equation}\label{1.38}
+B_r=-\frac{\beta}{c}E_{\theta} \quad\text{and}\quad B_{\theta}=\frac{\beta}{c}E_r
+\end{equation}
+Thus, the Lorenta force comes out to be:
+\begin{equation}\label{1.39}
+\begin{aligned}
+\vec{F}_{m,\perp} &=e(\vec{E}_{m,\perp}-\beta c \hat{s}\cross \vec{B}_{m,\perp}) 
+\\
+&= \frac{e}{\gamma^2}\vec{E}_{m,\perp}
+\\
+&=\frac{1}{4\pi\epsilon_0}
+   \frac{2I_m e}{(1+\delta_{m0})\gamma^2}
+   \lambda(s-\beta ct)
+\\
+&\quad\times\Biggl\{
+   \vec{u}_{+}
+   \frac{1}{r^{m+1}}
+   \int_0^r 2\pi r'^{m+1}n(r')\,dr'
+\\
+&\qquad {}+\vec{u}_{-}r^{m-1}
+   \left[
+   \frac{1}{b^{2m}}
+   -\int_r^\infty \frac{2\pi n(r')}{r'^{m-1}}\,dr'
+   \right]
+   \Biggr\}
+\end{aligned}
+\end{equation}
+\par
+In particular, for a uniform disk distribution with $n(r) = \text{constant}$ (actually $n= \frac{m+2}{2 \pi a^{m+2}}$) for $r<a$, and the force inside the beam region ($r<a$), we can get:
+\begin{equation}\label{1.40}
+\begin{aligned}
+\vec{F}_{m,\perp}
+&= \frac{1}{4 \pi \epsilon_0}\frac{2eI_m}{(1+\delta_{m0})\gamma^2}
+   \lambda(s-\beta ct)
+\\
+&\quad\times\left\{
+   \vec{u}_{+}\frac{r}{a^{m+2}}
+   +\vec{u}_{-}
+   \left[
+   \frac{r^{m-1}}{b^{2m}}
+   +\frac{m+2}{m-2}
+   \left(
+   \frac{r^{m-1}}{a^{2m}}
+   -\frac{r}{a^{m+2}}
+   \right)
+   \right]
+   \right\}
+\end{aligned}
+\end{equation}
+by choosing m=0 (with $I_0 = e$), we can have:
+\begin{equation}\label{1.41}
+\vec{F}_{\perp}=\frac{1}{4 \pi \epsilon_0}\frac{2 \lambda e^2}{a^2 \gamma^2}r
+\end{equation}
+
+
+
+
+
+
+\section{The Leading Correction Term of \texorpdfstring{$E_r$}{Eᵣ} due to the Longitudinal Variation of the Beam}
+\label{ex1.4}
+Now assuming the longitudinal distribution of the beam is not a translation invariant, we define the longitudinal particle line density as $\lambda(\zeta)$, where $\zeta = s-\beta ct$, from which we will derive the $E_r$ and $E_s$ (with $E_{\theta} =0$ for the rotation symmetry):
+\begin{equation}\label{1.42}
+E_r
+=
+\frac{1}{4\pi\varepsilon_0}\,2e\lambda(\zeta)
+\begin{cases}
+0, & r<a \\[6pt]
+\displaystyle \frac{1}{r}, & a<r<b
+\end{cases}
++\Delta E_r
+\end{equation}
+and
+\begin{equation}\label{1.43}
+E_s=
+-\frac{1}{4\pi\varepsilon_0}
+\frac{2e}{\gamma^2}
+\lambda'(\zeta)
+\begin{cases}
+\displaystyle \ln\frac{b}{a}, & r<a \\[6pt]
+\displaystyle \ln\frac{b}{r}, & a<r<b
+\end{cases}
+\end{equation}
+where the prime denotes the derivative with respect to s, and $\partial \lambda / \partial t = -\beta c \lambda'$. We want to derive the $\Delta E_r$, which represents the leading correction term for the longitudinal variation.
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+From the Maxwell's equations, we have (in the range of r < a and a < r < b):
+\begin{equation}\label{1.44}
+\begin{aligned}
+\nabla \cdot \vec{E} &= \vec{e}_r \frac{\partial}{\partial r}(\vec{E}) + \vec{e}_\theta \frac{1}{r} \frac{\partial}{\partial \theta}(\vec{E}) + \vec{e}_s \frac{\partial}{\partial s}(\vec{E}) \\
+&= \frac{\partial E_r}{\partial r} + \frac{E_r}{r} + \frac{\partial E_s}{\partial s} = 0
+\end{aligned}
+\end{equation}
+substituting the $E_r$ and $E_s$ into the above equation, we can get:
+\begin{equation}\label{1.45}
+\begin{aligned}
+\frac{\partial \Delta E_r}{\partial r}
++\frac{\Delta E_r}{r} &= \frac{1}{r}\frac{\partial}{\partial r}
+\left(r\Delta E_r\right) \\
+&= \frac{1}{4\pi\varepsilon_0}
+\frac{2e}{\gamma^2}
+\lambda''(\zeta)
+\begin{cases}
+\displaystyle \ln\frac{b}{a}, & r<a \\[6pt]
+\displaystyle \ln\frac{b}{r}, & a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+which are easy to solve. Besides, note that we should ensure the continuity of the $\Delta E_r$ at r=a and we can give the results here:
+\begin{equation}\label{1.46}
+\Delta E_r
+=
+\frac{1}{4\pi\varepsilon_0}
+\frac{e}{\gamma^2}\lambda''(\zeta)
+\begin{cases}
+\displaystyle r\ln\frac{b}{a}, & r<a \\[6pt]
+\displaystyle r\ln\frac{b}{r}+\frac{r}{2}-\frac{a^2}{2r}, & a<r<b
+\end{cases}
+\end{equation}
+The $\Delta E_r$ is the leading correction term of $E_r$ due to the longitudinal variation of the beam.
+Besides, when I writing this solution, I found something I think significant. The understanding of the nabla operator, my good friend Zeyu Huang (zy0511@mail.ustc.edu.cn) helped me a lot and Prof. Hong Li of USTC give me a lot of important guidance, the relevant file\cite{heinbockel1996tensor} is in the ref folder.
+\\
+Back to the question on the book, we assume that for coasting beam :
+\begin{equation}\label{1.47}
+\lambda \gg \lambda'' b^2/\gamma^2
+\end{equation}
+and for bunched beam (l is the bunch length):
+\begin{equation}\label{1.48}
+l \gg b/\gamma 
+\end{equation}
+which ensure the longitudinal variation of the beam is relatively small enough, i.e., $\Delta E_r \ll E_r$.
+
+
+
+
+
+
+\newpage
+\section{Longitudinal Electric Field at r=0 in Free Space}
+\label{ex1.5}
+
+When looking the expression of the longitudinal electric field $E_s$ in section \ref{ex1.4}, we will find that the value of that doesn't converge when $b \longrightarrow \infty$ for
+the assumption $\lambda \gg \lambda'' b^2/\gamma^2$ (or $l \gg b/\gamma $ for bunched beam) is no longer available. So we want to get the longitudinal electric field on axis in free space by superpositing all the infesitimal thin rings longitudinally.
+Finally, we will get
+\begin{equation}\label{1.49}
+E_s(z)
+= -\frac{1}{4 \pi \epsilon_0}\frac{1}{\gamma^2}
+\int_{-\infty}^{+\infty}
+e\lambda(z'-z)\,dz'\,
+\frac{z'}{\left(z'^2+\frac{a^2}{\gamma^2}\right)^{3/2}}
+\end{equation}
+where l is the bunch length. Besides, if we consider a linear bunch case that $\lambda(z)=\frac{1}{2l}(1+z/l)$ for $|z| \le l$ and $\lambda(z)=0$ for $|z|>l$ and the assumption $l \gg a/\gamma$, we will get
+\begin{equation}\label{1.50}
+E_s(r=0) = -\frac{1}{4 \pi \epsilon_0}\frac{2e}{\gamma^2}\lambda'(s-\beta c t)\ln(\frac{\gamma l}{a})
+\end{equation}
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+\begin{equation}\label{1.51}
+dE_s=-\frac{1}{4 \pi \epsilon_0} \frac{dq \gamma \Delta z}{(a^2+\gamma^2 \Delta z^2)^{3/2}}=-\frac{1}{4 \pi \epsilon_0} \frac{1}{\gamma^2} \frac{dq \Delta z}{(a^2/\gamma^2+ \Delta z^2)^{3/2}}
+\end{equation}
+where $\gamma \Delta z$ comes from the Lorentz contraction, thus we can derive the result at z easily:
+\begin{equation}\label{1.52}
+E_s(z) = -\frac{1}{4 \pi \epsilon_0}\frac{1}{\gamma^2}
+\int_{-\infty}^{+\infty}
+e\lambda(z'-z)\,dz'\,
+\frac{z'}{\left(z'^2+\frac{a^2}{\gamma^2}\right)^{3/2}}
+\end{equation}
+then substitute the linear bunch distribution and do some calculation, we can get:
+\newpage
+\begin{equation}\label{1.53}
+\begin{aligned}
+E_s(r=0) 
+&= -\frac{1}{4 \pi \epsilon_0}\frac{1}{\gamma^2}\int_{-l}^{l} dz' \frac{e}{2l}(1+\frac{z'-z}{l}) \frac{z'}{\left(z'^2+\frac{a^2}{\gamma^2}\right)^{3/2}}
+\\
+&=-\frac{1}{4 \pi \epsilon_0}\frac{1}{\gamma^2}\frac{e}{2l^2}\Biggl((l-z)\int_{-l}^{l} dz' \frac{z'}{\left(z'^2+\frac{a^2}{\gamma^2}\right)^{3/2}} \\
+&\qquad {}+ \int_{-l}^{l} dz' \frac{z'^2}{\left(z'^2+\frac{a^2}{\gamma^2}\right)^{3/2}}\Biggr)
+\\
+&= -\frac{1}{4 \pi \epsilon_0}\frac{1}{\gamma^2}\frac{e}{l^2}\int_{0}^{l} dz' \frac{z'^2}{\left(z'^2+\frac{a^2}{\gamma^2}\right)^{3/2}}
+\\
+&= -\frac{e}{4\pi\epsilon_0\gamma^2l^2}
+\left[
+\int_0^l \frac{dz'}{\sqrt{z'^2+\frac{a^2}{\gamma^2}}}
+-\frac{a^2}{\gamma^2}\int_0^l
+\frac{dz'}{\left(z'^2+\frac{a^2}{\gamma^2}\right)^{3/2}}
+\right]
+\\
+&= -\frac{e}{4\pi\epsilon_0\gamma^2l^2}
+\left[
+\ln\left(
+\frac{z'+\sqrt{z'^2+\frac{a^2}{\gamma^2}}}{a/\gamma}
+\right)
+-\frac{z'}{\sqrt{z'^2+\frac{a^2}{\gamma^2}}}
+\right]_0^l
+\\
+&= -\frac{e}{4\pi\epsilon_0\gamma^2l^2}
+\left[
+\ln\left(
+\frac{l+\sqrt{l^2+\frac{a^2}{\gamma^2}}}{a/\gamma}
+\right)
+-\frac{l}{\sqrt{l^2+\frac{a^2}{\gamma^2}}}
+\right]
+\end{aligned}
+\end{equation}
+with the assumption $l \gg a/\gamma$, we can get the final result:
+\begin{equation}\label{1.54}
+E_s(r=0) = -\frac{e}{4\pi\epsilon_0\gamma^2l^2}
+\left[
+\ln\left(
+\frac{\gamma l}{a}
+\right)
+-1
+\right]
+=-\frac{1}{4\pi\epsilon_0} \frac{2e}{\gamma^2}\lambda'\ln\left(\frac{\gamma l}{a}\right)
+\end{equation}
+where $\lambda'=\frac{1}{2l^2}$.
+
+
+
+
+\newpage
+\section{Prove the Longitudinal Magnetic Field \texorpdfstring{$B_s$}{Bₛ} Vanished, Satisfaction of the Maxwell's Equations and Generalization from \texorpdfstring{m $\in \mathbb{Z}^{+}$}{m ∈ ℤ⁺} to m=0}
+\label{ex1.6}
+From the previous analysis, we can write the tranvsverse electric fields here:
+\begin{equation}\label{1.55}
+\begin{aligned}
+E_r&=\frac{cB_\theta}{\beta} \\
+&= \frac{1}{4 \pi \epsilon_0}2I_m\lambda(s-\beta ct)\cos(m\theta)
+\\
+&\quad{}\times\begin{cases}
+-\left(\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}\right)r^{m-1},
+& 0<r<a\\[8pt]
+\dfrac{1}{r^{m+1}}+\dfrac{r^{m-1}}{b^{2m}},
+& a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{1.56}
+\begin{aligned}
+E_\theta&=-\frac{cB_r}{\beta} \\
+&= \frac{1}{4 \pi \epsilon_0}2I_m\lambda(s-\beta ct)\sin(m\theta)
+\\
+&\quad{}\times\begin{cases}
+\left(\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}\right)r^{m-1},
+& 0<r<a\\[8pt]
+\dfrac{1}{r^{m+1}}-\dfrac{r^{m-1}}{b^{2m}},
+& a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+and apply the Faraday's law with the shcemes in the FIG~\ref{ex_1_6} (b) and (c), we can derive the longitudinal electric fields as follows:
+\begin{equation}\label{1.57}
+\begin{aligned}
+E_s&=-\frac{1}{4 \pi \epsilon_0}\frac{2I_m}{m\gamma^2}\lambda'(s-\beta ct)\cos(m\theta)
+\\
+&\quad{}\times\begin{cases}
+\left(\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}\right)r^m,
+& 0<r<a\\[8pt]
+\dfrac{1}{r^m}-\dfrac{r^m}{b^{2m}},
+& a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+\newpage
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/1_6.png}
+    \caption{Circuits of the ex1.6\cite{chao1993physics}}
+    \label{ex_1_6}
+\end{figure}
+\par
+Here, we wil have three questions to answer:
+\par
+\vspace{0.3cm}
+(a) Applying Ampere's law $\oint d\vec{l}\cdot\vec{B}
+=\frac{1}{c^2}\frac{\partial}{\partial t}\int d\vec{A}\cdot\vec{E}$ 
+to confirm that $B_s$ vanishes.
+\par
+\vspace{0.3cm}
+(b) Ignoring the term with $\lambda''$ the $E_r$, $E_\theta$ and $E_s$ will satidy the Mawxell's equations (more specifically, $\nabla \cdot \vec{E}=0$).
+\par
+\vspace{0.3cm}
+(c) Generalize the results from m $\in \mathbb{Z}^{+}$ to m=0 (remember to include the factor $1/(1+\delta_{m0})$ in the final result).
+\par
+\vspace{1cm}
+\newpage
+\noindent\textbf{Sol (a):}
+\\
+\begin{equation}\label{1.58}
+\oint d\vec{l}\cdot\vec{B} = \frac{1}{c^2}\frac{\partial}{\partial t}\int d\vec{A}\cdot\vec{E}
+\end{equation}
+considering the circiut in FIG~\ref{ex_1_6} (b) and (c), we do the same solution as follows:
+\begin{equation}\label{1.59}
+B_s (r) \Delta s + \int_{r}^{b}dr'\left[B_r(s+\Delta s)-B_r(s)\right]=\Delta s \frac{1}{c^2}\frac{\partial}{\partial t}\int_{r}^{b}dr'E_\theta
+\end{equation}
+and
+\begin{equation}\label{1.60}
+\begin{aligned}
+\int_{r}^{b}dr'\left[B_r(s+\Delta s)-B_r(s)\right] &= \Delta s \int_{r}^{b}dr' \frac{\partial B_r}{\partial s} \\
+&= \Delta s \frac{1}{c^2}\int_{r}^{b}dr' \frac{\partial E_{\theta}}{\partial t}
+\end{aligned}
+\end{equation}
+Thus, $B_s$ vanishes.
+
+\par
+\vspace{1cm}
+\noindent\textbf{Sol (b):}
+\\
+In the cylinder coordinate, we have:
+\begin{equation}\label{1.61}
+\nabla \cdot \vec{E} = \frac{1}{r}\frac{\partial}{\partial r}(r E_r) + \frac{1}{r}\frac{\partial E_\theta}{\partial \theta} + \frac{\partial E_s}{\partial s}
+\end{equation}
+with ignoring the term with $\lambda''$, we can simply drop the $E_s$ and then calculate the $E_r$ and $E_{\theta}$:
+\begin{equation}\label{1.62}
+\begin{aligned}
+\frac{\partial}{\partial r}(rE_r)&=\frac{1}{4 \pi \epsilon_0}2I_m\lambda(s-\beta ct)\cos(m\theta)
+\\
+&\quad{}\times\begin{cases}
+-m\left(\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}\right)r^{m-1},
+& 0<r<a\\[8pt]
+\dfrac{-m}{r^{m+1}}+\dfrac{m r^{m-1}}{b^{2m}},
+& a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+and 
+\begin{equation}\label{1.63}
+\begin{aligned}
+\frac{\partial E_{\theta}}{\partial \theta}&=\frac{1}{4 \pi \epsilon_0}2I_m\lambda(s-\beta ct)m\cos(m\theta)
+\\
+&\quad{}\times\begin{cases}
+\left(\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}\right)r^{m-1},
+& 0<r<a\\[8pt]
+\dfrac{1}{r^{m+1}}-\dfrac{r^{m-1}}{b^{2m}},
+& a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+Thus, $\nabla \cdot \vec{E}=0$
+
+\par
+\vspace{1cm}
+\noindent\textbf{Sol (c):}
+\\
+For the given resluts of $\vec{E}$ in the previous part of this section, we ingore the factor $1/(1+\delta_{m0})$ for simplicity.
+However, to generliaze m to 0, we need to include a factor 1/2 from $1/(1+\delta_{00})$ and we can give the results as follows easily:
+For the radial electric field,
+\begin{equation}\label{1.64}
+\begin{aligned}
+E_r
+&=
+\frac{1}{4\pi\varepsilon_0}
+\frac{2I_m}{1+\delta_{m0}}
+\lambda(\xi)\cos(m\theta)
+\\
+&\quad\times
+\begin{cases}
+-\left(
+\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}
+\right)r^{m-1},
+&0<r<a\\[8pt]
+\dfrac{1}{r^{m+1}}+\dfrac{r^{m-1}}{b^{2m}},
+&a<r<b
+\end{cases}
+\\[10pt]
+&\xrightarrow[\text{monopole generalization}]{m\to0}
+\frac{e\lambda(\xi)}{4\pi\varepsilon_0}
+\begin{cases}
+0,&0<r<a\\[6pt]
+\dfrac{2}{r},&a<r<b
+\end{cases}
+\\[10pt]
+&=
+\begin{cases}
+0,&0<r<a\\[6pt]
+\dfrac{e\lambda(\xi)}{2\pi\varepsilon_0r},
+&a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+
+Similarly, for the azimuthal electric field,
+\begin{equation}\label{1.65}
+\begin{aligned}
+E_\theta
+&=
+\frac{1}{4\pi\varepsilon_0}
+\frac{2I_m}{1+\delta_{m0}}
+\lambda(\xi)\sin(m\theta)
+\\
+&\quad\times
+\begin{cases}
+\left(
+\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}
+\right)r^{m-1},
+&0<r<a\\[8pt]
+\dfrac{1}{r^{m+1}}-\dfrac{r^{m-1}}{b^{2m}},
+&a<r<b
+\end{cases}
+\\[10pt]
+&\xrightarrow[\text{monopole generalization}]{m\to0}
+\frac{e\lambda(\xi)}{4\pi\varepsilon_0}
+\begin{cases}
+0,&0<r<a\\[4pt]
+0,&a<r<b
+\end{cases}
+\\[8pt]
+&=0
+\end{aligned}
+\end{equation}
+
+Finally, for the longitudinal electric field,
+\begin{equation}\label{1.66}
+\begin{aligned}
+E_s
+&=
+-\frac{1}{4\pi\varepsilon_0}
+\frac{2I_m}{(1+\delta_{m0})\gamma^2}
+\lambda'(\xi)\cos(m\theta)
+\\
+&\quad\times
+\begin{cases}
+\dfrac{r^m}{m}
+\left(
+\dfrac{1}{a^{2m}}-\dfrac{1}{b^{2m}}
+\right),
+&0<r<a\\[10pt]
+\dfrac{1}{m}
+\left(
+\dfrac{1}{r^m}-\dfrac{r^m}{b^{2m}}
+\right),
+&a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+
+Using L'Hopital's rule, we can give:
+
+\begin{equation}\label{1.67}
+\begin{aligned}
+E_s
+&\xrightarrow[\text{monopole generalization}]{m\to0}
+-\frac{e\lambda'(\xi)}
+{4\pi\varepsilon_0\gamma^2}
+\begin{cases}
+2\ln\dfrac{b}{a},&0<r<a\\[8pt]
+2\ln\dfrac{b}{r},&a<r<b
+\end{cases}
+\\[10pt]
+&=
+-\frac{e\lambda'(\xi)}
+{2\pi\varepsilon_0\gamma^2}
+\begin{cases}
+\ln\dfrac{b}{a},&0<r<a\\[8pt]
+\ln\dfrac{b}{r},&a<r<b
+\end{cases}
+\end{aligned}
+\end{equation}
+
+where
+\begin{equation}\label{1.68}
+\xi=s-\beta ct
+\qquad
+\lambda'(\xi)=\frac{d\lambda(\xi)}{d\xi}=\frac{d\lambda(\xi)}{ds}
+\end{equation}
+Finally, it is worth noting that the results of (c) are consistent with the results in section \ref{ex1.4}.
+Besides, the results of this section are derived from the infestimally thin mth multipole loop.
+
+So far we have complete the discussion of the fileds induced by space charge effects with a simple geometry. And it is worth noting that due to the space charge effects, a beam initially with uniform energy distribution
+will have energy spread, which will limits the beam intensity\cite{lawson1977physics}.
+
+
+
+
+\newpage
+\section{Transverse Envelope Equation without Space Charge and External Focusing}
+\label{ex1.7}
+To describe the distribution of the beam, we consider a famous Kapchinsky-Vladimirsky (KV) distribution:
+\begin{equation}\label{1.69}
+\psi(x,p_x,y,p_y)=\frac{Qe\lambda}{\pi^2 \epsilon_x \epsilon_y}\delta\left(\frac{x^2}{a^2}+\frac{a^2p_x^2}{\epsilon_x^2}+\frac{y^2}{b^2}+\frac{b^2p_y^2}{\epsilon_y^2}-1\right)
+\end{equation}
+which is normolised by:
+\begin{equation}\label{1.70}
+\int \mathrm{d}x\,\mathrm{d}p_x\,\mathrm{d}y\,\mathrm{d}p_y\,
+\psi = Qe\lambda
+\end{equation}
+then do the projection onto the x-y plane, we can get:
+\begin{equation}\label{1.71}
+\psi(x,y)=\frac{Qe\lambda}{\pi ab}H\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right)
+\end{equation}
+where the H(u) is the step function, i.e., H(u)=1 if u>0 and 0 if u<0, and $\epsilon_x$ and $\epsilon_y$ are the horizontal and vertical emittances at the edge of the envelopes. To proceed, we can calculate the electric field within the beam distribution transversely:
+\begin{equation}\label{1.72}
+\begin{aligned}
+\vec{E}(x,y)
+&=\frac{1}{4\pi\varepsilon_0}\frac{2Qe\lambda}{\pi ab}
+\iint_{\left(\frac{x'^2}{a^2}+\frac{y'^2}{b^2}\right)<1}
+\mathrm{d}x'\mathrm{d}y'
+\frac{(x-x')\hat{x}+(y-y')\hat{y}}
+{(x-x')^2+(y-y')^2}\\
+&=\frac{1}{4\pi\varepsilon_0}4Qe\lambda
+\left[\frac{x}{a(a+b)}\hat{x}
++\frac{y}{b(a+b)}\hat{y}\right]
+\end{aligned}
+\end{equation}
+with a factor $1/\gamma^2$, we can include the magnetic field and get the Lorentz force:
+\begin{equation}\label{1.73}
+\vec{F}(x,y)=\frac{1}{4\pi\varepsilon_0}
+\frac{4Q^2e^2\lambda}{\gamma^2}
+\left[\frac{x}{a(a+b)}\hat{x}
++\frac{y}{b(a+b)}\hat{y}\right]
+\end{equation}
+Here, let's give a short discussion about why we choose the KV distribution. From this, we can get a uniform elliptical beam distribution in the x-y plane and then derive a linear space charge force, then in turn to maintain a four-dimensional ellipsoidal distribution from where we started with.
+Next, we can write the euqation of motion for a single particle with space charge force:
+\begin{equation}\label{1.74}
+\begin{aligned}
+    x'' + \left[K_x(s) - \frac{\xi}{a(a+b)}\right]x &= 0 \\
+    y'' + \left[K_y(s) - \frac{\xi}{b(a+b)}\right]y &= 0
+\end{aligned}
+\end{equation}
+where K denotes the external focusing, A is the mass number of a single paticle and
+\begin{equation}\label{1.75}
+\xi = \frac{4Q^2 r_0 \lambda}{A\beta^2\gamma^3}
+\end{equation}
+is the dimensionless space charge parameter (a typo in this book\cite{chao1993physics}).
+\par
+Now we can use a and b to characterize the envelope of the beam, which is so-called envelope equation\cite{Kapchinskij:1959lta}. We need to find the a and b as the functions of s, and we can write (with y=0 and $p_y=0$ for considering x plane only):
+\begin{equation}\label{1.76}
+x(s)s=a(s)\cos\phi_x(s)
+\end{equation}
+Substitute this into the equations of motion and compare the coefficients of $\sin$ and $\cos$, we can get:
+\begin{equation}\label{1.77}
+\begin{aligned}
+    a'' - a(\phi_x')^2
+    &= -\left[K_x(s)-\frac{\xi}{a(a+b)}\right]a \\
+    a\phi_x'' + 2a'\phi_x' &= 0
+\end{aligned}
+\end{equation}
+From the second equation, we can see $(a^2 \phi_x')'=0$ and actually $\phi_x'= \frac{\epsilon_x}{a(s)^2}$ (with $\sin^2\phi_x + \cos^2\phi_x=1$ and $\epsilon_x=\frac{S_x}{\pi}$). Thus, we can write the first equations (together with vertical direction) as:
+\begin{equation}\label{1.78}
+\begin{aligned}
+    a'' + K_x a - \frac{\epsilon_x^2}{a^3}
+    &= \frac{\xi}{a+b} \\
+    b'' + K_y b - \frac{\epsilon_y^2}{b^3}
+    &= \frac{\xi}{a+b}
+\end{aligned}
+\end{equation}
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+From here, when we ignore the external focusing and space charge, i.e., $K_x=K_y=0$, we can write:
+\begin{equation}\label{1.79}
+\begin{aligned}
+    a'' - \frac{\epsilon_x^2}{a^3} &= 0 \\
+    b'' - \frac{\epsilon_y^2}{b^3} &= 0
+\end{aligned}
+\end{equation}
+with initail conditions $a|_{s=s_0}=a_0$ and $a'|_{s=s_0}=0$, we can see:
+\begin{equation}\label{1.80}
+a(s)=\sqrt{a_0^2+\frac{\epsilon_x^2}{a_0^2}(s-s_0)^2}
+\end{equation}
+and the same for b(s).
+\par
+Besides, for the form in beta function, we can use:
+\begin{equation}\label{1.81}
+\phi_x'=\frac{1}{\beta_x(s)}
+\end{equation}
+then, if we apply $a=\sqrt{\epsilon_x\beta_x}$, we will have (which is also the Courant-Snyder relations, which are originally from $\phi_x'=\frac{1}{\beta_x}$ and $\alpha_x'=K_x\beta_x-\gamma_x$\cite{Courant1958}):
+\begin{equation}\label{1.82}
+2\beta_x\beta_x''-(\beta_x')^2+4K_x\beta_x^2=4
+\end{equation}
+which comes from the equation $a'' - a(\phi_x')^2= -\left[K_x(s)-\frac{\xi}{a(a+b)}\right]a$ and set $\xi=0$.
+\par
+Finally, a short discussion. Although we ignore the space charge and external focusing, we can still see a hyperbolic growth in a, which means if the emittance is not zero, the envelope of the beam will grow along the accelerator.
+
+
+
+
+
+\newpage
+\section{Transverse Envelope Growth with Space Charge with Numerical Simulation}
+\label{ex1.8}
+From the section~\ref{ex1.7}, we can write the envelope equations with space charge but without external focusing here:
+\begin{equation}\label{1.83}
+\begin{aligned}
+    a'' - \frac{\epsilon_x^2}{a^3}
+    &= \frac{\xi}{a+b} \\
+    b''  - \frac{\epsilon_y^2}{b^3}
+    &= \frac{\xi}{a+b}
+\end{aligned}
+\end{equation}
+we can slove then numerically with initial conditions $a|_{s=s_0}=a_0$ and $a'|_{s=s_0\text{ or }s=0}=0$, where $a_0$ is the size of the waist and $s_0$ is the location of the waist.
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+Here we use Julia\cite{Bezanson2017Julia} to complete the calculation.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{figures/1_8.png}
+    \caption{The envelope gorwth near the waist in the absence of external focusing}
+    \label{ex_1_8}
+\end{figure}
+\\
+
+
+
+
+
+
+
+\newpage
+\section{Envelope Equation for a Round Beam within a Solenoid Magnet}
+\label{ex1.9}
+Add a uniform solenoid field $B_s$ and re-write the envelope equation. (Here note that some vector analysis are helped from the note of Prof. Hong Li\cite{vector_formulas_notes})
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+First, we can write the Hamiltonian in a solenoid field\cite{wolski2023beam} and expand this to second order:
+\begin{equation}\label{1.84}
+H = \frac{p_x^2}{2} + \frac{p_y^2}{2}
++ \frac{\delta^2}{2\beta_0^2\gamma_0^2}
++ \frac{k_s^2}{2}x^2 + \frac{k_s^2}{2}y^2
+- k_sxp_y + k_syp_x
+\end{equation}
+where
+\begin{equation}\label{1.85}
+k_s = \frac{e}{P_0}\frac{B_s}{2}
+\end{equation}
+then we can write the Hamilton's equations as follows:
+\begin{equation}\label{1.86}
+\begin{aligned}
+    x' &= \frac{\partial H}{\partial p_x}
+    = p_x + k_sy \\
+    p_x' &= -\frac{\partial H}{\partial x}
+    = -k_s^2x + k_sp_y \\
+    y' &= \frac{\partial H}{\partial p_y}
+    = p_y - k_sx \\
+    p_y' &= -\frac{\partial H}{\partial y}
+    = -k_s^2y - k_sp_x
+\end{aligned}
+\end{equation}
+and do derivative again:
+\begin{equation}\label{1.87}
+\begin{aligned}
+    x'' &= p_x' + k_sy'
+    = 2k_sp_y - 2k_s^2x
+    = 2k_sy' \\
+    y'' &= p_y' - k_sx'
+    = -2k_s^2y - 2k_sp_x
+    = -2k_sx'
+\end{aligned}
+\end{equation}
+Here, we can see the transverse motion is coupled (the feature of the solenoid field) and we need to do some rotation to solve them. By Defining new canonical variables:
+\begin{equation}\label{1.88}
+\begin{aligned}
+    X &= x\cos\theta - y\sin\theta \\
+    Y &= x\sin\theta + y\cos\theta
+\end{aligned}
+\end{equation}
+Obviously, we can see that $X^2+Y^2=x^2+y^2$ to demonstrate that the envelopes solved with X and Y is equivalent to that solved with x and y. Then we want to derive the specific expression of the $\theta$:
+\begin{equation}\label{1.89}
+P_X=p_x\cos\theta - p_y\sin\theta
+\end{equation}
+combining with the Hamilton's equations, thus
+\begin{equation}\label{1.90}
+\begin{aligned}
+X' &= p_x\cos\theta - p_y\sin\theta+(k_S-\theta')(x\sin\theta + y\cos\theta) \\
+&= P_X+(k_S-\theta')Y
+\end{aligned}
+\end{equation}
+we therefore choose
+\begin{equation}\label{1.91}
+\theta = k_s s
+\end{equation}
+Consequently, we can write the Hamilton's equations with the new canonical variables (after some simplification):
+\begin{equation}\label{1.92}
+\begin{aligned}
+    X'' &= -k_s^2X \\
+    Y'' &= -k_s^2Y
+\end{aligned}
+\end{equation}
+Thus, the $k_s^2$ equals to the K in $a''+Ka-\frac{\epsilon^2}{a^3}=\frac{\xi}{2a}$. Finally, we can conclude:
+\begin{equation}\label{1.93}
+a''+(\frac{eB_s}{2P_0})^2a-\frac{\epsilon^2}{a^3}=\frac{\xi}{2a}
+\end{equation}
+where, $P_0$ is the reference momentum and $\epsilon$ is the emittance of the beam.
+\par
+Besides, it is worth noting that the $\theta=k_ss$ (or $-k_ss$ in anti-clockwise), the Larmor angle, is a half of the cyclotron angle, which is just the angle that starts from the beam line to the beam line to the current position of the particle.
+
+
+
+
+
+
+
+
+\newpage
+\section{Envelope Equation with Acceleration}
+\label{ex1.10}
+In the previous analysis, we only consider that $\gamma$ is a constant, but especially in linac, the $\gamma$ is the function of s. Here, we will take the change os $\gamma$ into account.
+\par
+There are two questions to be solved:
+\par
+(a) Consider an adiabatic acceleration, i.e., $\gamma'/\gamma \ll \beta^2 a'/a$ the envelope equation will become:
+\begin{equation}\label{1.94}
+a''+\frac{\gamma'}{\beta^2 \gamma}a'+K_xa-\frac{\epsilon_x^2}{a^3}=\frac{\xi}{a+b}
+\end{equation}
+\par
+(b) Consider the case of uniform acceleration, i.e. $(\beta\gamma)'=\alpha=\text{constant}$. Make the transformation $a=A/\sqrt{\beta\gamma}$ and $b=B/\sqrt{\beta\gamma}$, then if we make the replacements below:
+\begin{equation}\label{1.95}
+\begin{aligned}
+    A &\longrightarrow a\\
+    B &\longrightarrow b\\
+    K_{x,y} + \frac{\alpha^2}{4\beta^2\gamma^2} &\longrightarrow K_{x,y}\\
+    \beta\gamma\epsilon_{x,y} &\longrightarrow \epsilon_{x,y}\\
+   \beta\gamma\xi &\longrightarrow \xi
+\end{aligned}
+\end{equation}
+we can make the envelope equation recovered.
+\par
+\vspace{1cm}
+\noindent\textbf{Sol (a):}
+\\
+\begin{equation}\label{1.96}
+    p_x=px'=\beta \gamma m_0 c x'
+\end{equation}
+and 
+\begin{equation}\label{1.97}
+    \begin{aligned}
+        \beta c p_x' &= \beta c (p'x'+px'')\\&= F_x = \xi A m_0 \beta^2 c^2 \frac{x}{a(a+b)}
+    \end{aligned}
+\end{equation}
+then with $x(s)=a(s)cos\phi_x(s)$, we can derive:
+\begin{equation}\label{1.98}
+    \begin{aligned}
+        &a''-a(\phi_x')^2+\frac{\gamma'}{\beta^2\gamma}a'+\left[K_x-\frac{\xi}{a(a+b)}\right]a=0\\
+        &2a'\phi_x'+\frac{\gamma'}{\beta^2\gamma}a\phi_x'-a'\phi_x''=0
+    \end{aligned}
+\end{equation}
+with the assumption $\gamma'/\gamma \ll \beta^2 a'/a$, the $\frac{\gamma'}{\beta^2\gamma}a\phi_x'$ term in the second euqation of Eq.\ref{1.98} can be ignored so that we still have $\phi_x'=\frac{\epsilon_x}{a^2}$.
+Thus we can derive:
+\begin{equation}\label{1.99}
+    a''+\frac{\gamma'}{\beta^2 \gamma}a'+K_xa-\frac{\epsilon_x^2}{a^3}=\frac{\xi}{a+b}
+\end{equation}
+\par
+\vspace{1cm}
+\noindent\textbf{Sol (b):}
+\\
+First, by simply calculating:
+\begin{equation}\label{1.100}
+    \frac{(\beta \gamma)'}{\beta \gamma}=\frac{\alpha^2}{\beta \gamma}=\frac{\gamma'}{\beta^2 \gamma}
+\end{equation}
+the Eq.\ref{1.99} becomes:
+\begin{equation}\label{1.101}
+    a''+\frac{\alpha}{\beta \gamma}a'+K_xa-\frac{\epsilon_x^2}{a^3}=\frac{\xi}{a+b}
+\end{equation}
+then do the transformation $a=A/\sqrt{\beta\gamma}$ and $b=B/\sqrt{\beta\gamma}$, we can get:
+\begin{equation}\label{1.102}
+    A''+\left(K_x+\frac{\alpha^2}{4\beta^2\gamma^2}\right)A-\frac{\beta^2\gamma^2\epsilon_x^2}{A^3}=\frac{\beta\gamma\xi}{A+B}
+\end{equation}
+and make some replacements we can recover the equation to:
+\begin{equation}\label{1.103}
+    a''+K_xa-\frac{\epsilon_x^2}{a^3}=\frac{\xi}{a+b}
+\end{equation} 
+We should point out that by multipying $\beta\gamma$ you will get the normolised emittance, same to the envelope a and b. Besides, the term $\frac{\alpha^2}{4\beta^2\gamma^2}$ actually extremely small so we can just ignore that and eventually make the envelope recovered.
+
+
+
+
+
+\newpage
+\section{Unperturbed Beam Size $b_0$, First Order Perturbation $\Delta b_0^2$, $\Delta \nu_y/R$ and Collective Mode Frequency for Flat Beam}
+\label{ex1.11}
+For most colliders, due to the Synchrotron Radiation only matters on the horizontal plane, the beam will be flatten. Here we give some discussion about that (consider that $a\rightarrow\infty$ and $\lambda \rightarrow \infty$ but $\lambda/a\rightarrow$ constant)
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+First, we write the original envelope equations:
+\begin{equation}\label{1.104}
+    \begin{aligned}
+    a'' + \left(\frac{\nu_x}{R}\right)^2 a - \frac{\epsilon_x^2}{a^3}
+    &= \frac{\xi}{a+b} \\
+    b'' + \left(\frac{\nu_y}{R}\right)^2 b - \frac{\epsilon_y^2}{b^3}
+    &= \frac{\xi}{a+b}
+\end{aligned}
+\end{equation}
+with $a\rightarrow \infty$
+\begin{equation}\label{1.105}
+    \begin{aligned}
+    a'' + \left(\frac{\nu_x}{R}\right)^2 a- \frac{\epsilon_x^2}{a^3}
+    &= \frac{\xi}{a} \\
+    b'' + \left(\frac{\nu_y}{R}\right)^2 b - \frac{\epsilon_y^2}{b^3}
+    &= \frac{\xi}{a}
+    \end{aligned}
+\end{equation}
+in the absence of space charge, we can derive the vertical equilibrium size ($b''=0$):
+\begin{equation}\label{1.106}
+    b_0^2=\frac{\epsilon_yR}{\nu_y}
+\end{equation}
+Then we introduce the space charge effect, and $b=b_0+\Delta b_0$, thus $\Delta b_0^2\approx2b_0\Delta b_0$. Thus ($\Delta a_0/a \approx 0$),
+\begin{equation}\label{1.107}
+    \left[\left(\frac{\nu_y}{R}\right)^2+\frac{3\epsilon_x^2}{b_0^4}\right]\Delta b_0 = 4\left(\frac{\nu_y}{R}\right)^2=\frac{\xi}{a_0}
+\end{equation}
+next
+\begin{equation}\label{1.108}
+    \Delta b_0^2=\frac{\xi b_0 R^2}{2a_0 \nu_y^2}
+\end{equation}
+In terms of tune shift $b^2=b_0^2+\Delta b_0^2=\frac{\epsilon_y^2R}{\nu_y+\Delta \nu_y}$:
+\begin{equation}\label{1.109}
+    \frac{\epsilon_y^2R}{\nu_y+\Delta \nu_y}=b_0^2+\frac{\xi b_0 R^2}{2a_0 \nu_y^2}
+\end{equation}
+\begin{equation}\label{1.110}
+    \frac{\Delta \nu_y}{R}=-\frac{\xi R}{2a_0b_0\nu_y}
+\end{equation}
+Finally, for the collective modes. In this case, we have + mode ($\Delta a_0+ \Delta b_0$) and - mode ($\Delta a_0- \Delta b_0$). With $a=a_0+\Delta a_0$ and $b=b_0 +\Delta b_0$:
+\begin{equation}\label{1.111}
+    \begin{aligned}
+    \Delta a_0'' + \left(\frac{\nu_x}{R}\right)^2 \Delta a_0 + \frac{3\epsilon_x^2}{a_0^4}\Delta a_0
+    + \frac{\xi}{a_0^2}(\Delta a_0 + \Delta b_0) &=0\\
+    \Delta b_0'' + \left(\frac{\nu_y}{R}\right)^2 \Delta b_0 + \frac{3\epsilon_y^2}{b_0^4}\Delta b_0
+    + \frac{\xi}{a_0^2}(\Delta a_0 + \Delta b_0) &=0\\
+    \end{aligned}
+\end{equation}
+Some discussion here, for the tune, we can design the betatron tune so that $\nu_x \approx \nu_y=\nu$. For the third term of each equations in the Eq.\ref{1.111}, for simplicity, we can see them as the same for $\sigma_{x,y}=\sqrt{\epsilon_{x,y} \beta_{x,y}}$. Thus, we have a simplified verion for us to calculate the + and - modes:
+\begin{equation}\label{1.112}
+    \begin{aligned}
+    \Delta a_0'' + \left(\frac{\nu}{R}\right)^2 \Delta a_0 + \frac{3\epsilon^2}{\sigma^4}\Delta a_0
+    + \frac{\xi}{a_0^2}(\Delta a_0 + \Delta b_0) &=0\\
+    \Delta b_0'' + \left(\frac{\nu}{R}\right)^2 \Delta b_0 + \frac{3\epsilon^2}{\sigma^4}\Delta b_0
+    + \frac{\xi}{a_0^2}(\Delta a_0 + \Delta b_0) &=0\\
+    \end{aligned}
+\end{equation}
+For the + mode:
+\begin{equation}\label{1.113}
+    (\Delta a_0 + \Delta b_0)'' + \left[\left(\frac{\nu}{R}\right)^2 + \frac{3\epsilon^2}{\sigma^4}+\frac{2\xi}{a_0^2}\right](\Delta a_0 + \Delta b_0) =0
+\end{equation}
+\begin{equation}\label{1.114}
+    \left(\frac{\nu_+}{R}\right)^2=\left(\frac{\nu}{R}\right)^2 + \frac{3\epsilon^2}{\sigma^4}+\frac{2\xi}{a_0^2}
+\end{equation}
+For the - mode:
+\begin{equation}\label{1.115}
+    (\Delta a_0 - \Delta b_0)'' + \left[\left(\frac{\nu}{R}\right)^2 + \frac{3\epsilon^2}{\sigma^4}\right](\Delta a_0 - \Delta b_0) =0
+\end{equation} 
+\begin{equation}\label{1.116}
+    \left(\frac{\nu_-}{R}\right)^2=\left(\frac{\nu}{R}\right)^2 + \frac{3\epsilon^2}{\sigma^4}
+\end{equation}
+Here, we can see the motion in x and y plane are coupled due to space charge, for + mode, x and y move in phase and for - mode, x and y move out of phase. By dividing them into two modes we can uncouple the motion and have more clear understanding.
+
+
+
+
+
+\newpage
+\section{Envelope Equation with Gaussian Distribution}
+\label{ex1.12}
+In the previous discussion, we only focus on the KV distribution, calculate the Lorentz force and derive the envelope equation. Here we want to discuss generally abput distributions which involves second order moments (in KV distribution we only consider the first moment). First, we give the $x'$ and $p_x'$:
+\begin{equation}\label{1.117}
+    \begin{aligned}
+        &x'=p_x\\
+        &p_x'=-K_xx+f_x
+   \end{aligned}
+\end{equation}
+where $f_x$ comes from $F_x/Am_0\beta^2c^2\gamma$ and we introduce $\langle\rangle$ which means taking the average over the beam distribution:
+\begin{equation}\label{1.118}
+    \begin{aligned}
+        &\langle x^2 \rangle' = 2\langle xx' \rangle = 2\langle xp_x \rangle\\
+        &\langle xp_x \rangle' =\langle x'p_x\rangle+\langle xp_x'\rangle=\langle p_x^2\rangle-K_x\langle x^2\rangle+\langle xf_x\rangle\\
+        &\langle p_x^2\rangle'=-2K_x\langle xp_x\rangle+2\langle p_xf_x\rangle
+    \end{aligned}
+\end{equation}
+Combining the first and second equations in Eq.\ref{1.118}, we can gar:
+\begin{equation}
+    \label{1.119}
+    \langle x^2 \rangle''=2\langle p_x^2\rangle-2K_x\langle x^2\rangle+2 \langle xf_x\rangle
+\end{equation}
+and we define the emittance:
+\begin{equation}
+    \label{1.120}
+    \epsilon_{x,rms}^2=\langle  x^2\rangle \langle  p_x^2\rangle-\langle  xp_x\rangle^2
+\end{equation}
+from this, we can calculate the $\langle  p_x^2\rangle$:
+\begin{equation}
+    \label{1.121}
+    \langle  p_x^2\rangle=\frac{\epsilon_{x,rms}^2}{\langle x^2\rangle}+\frac{(\langle x^2\rangle')^2}{4\langle  x^2\rangle}
+\end{equation}
+substitute $\sigma_x=\sqrt{\langle  x^2\rangle}$ in Eq.\ref{1.119}, we can obtain:
+\begin{equation}
+    \label{1.122}
+    \sigma_x''+K_x \sigma_x-\frac{\epsilon_{x,rms}^2}{\sigma_x^3}=\frac{\langle  xf_x\rangle}{\sigma_x}
+\end{equation}
+Similarly for vertical plane:
+\begin{equation}
+    \label{1.123}
+    \sigma_y''+K_y \sigma_y-\frac{\epsilon_{y,rms}^2}{\sigma_y^3}=\frac{\langle  yf_y\rangle}{\sigma_y}
+\end{equation}
+In the case of KV distribution, we can calculate the Lorentz force and give the envelope equations (with $\epsilon_{x,y}=4\epsilon_{x,y;rms}$, $a=2\sigma_x$ and $b=2\sigma_y$):
+\begin{equation}
+    \label{1.124}
+    \begin{aligned}
+        &\sigma_x''+K_x \sigma_x-\frac{\epsilon_{x,rms}^2}{\sigma_x^3}=\frac{\xi}{4(\sigma_x+\sigma_y)}\\
+        &\sigma_y''+K_y \sigma_y-\frac{\epsilon_{y,rms}^2}{\sigma_y^3}=\frac{\xi}{4(\sigma_x+\sigma_y)}
+    \end{aligned}
+\end{equation}
+So, with the term $\langle xf_x\rangle$, we can introduce more complicated distribution although there is no strict self-consistency like KV distribution (linear distribution and linear force). More detailed discussion can be done with second moments\cite{osti_4710918} of beam and ignoring the effects of higher order moments\cite{Zhou:902459,hofmann1983stability}.
+Here, we want to apply the envelope equations to a Gaussian Distribution.
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+\begin{equation}
+    \label{1.125}
+    \psi(x,p_x,y,p_y)=\frac{Qe\lambda\beta_x\beta_y}{4\pi^2\sigma_x^2\sigma_y^2}exp\left(-\frac{x^2+\beta_x^2p_x^2}{2\sigma_x^2}-\frac{y^2+\beta_y^2p_y^2}{2\sigma_y^2}\right)
+\end{equation}
+then is the Lorentz force and linearize that force:
+\begin{equation}
+    \label{1.126}
+    \vec{F}\approx\frac{1}{4\pi\epsilon_0}\frac{2Q^2e^2\lambda}{\gamma^2}\left[\frac{x}{\sigma_x(\sigma_x+\sigma_y)}\hat{x}+\frac{y}{\sigma_y(\sigma_x+\sigma_y)}\hat{y}\right]
+\end{equation}
+Thus, the envelope equations comes out:
+\begin{equation}
+    \label{1.127}
+    \begin{aligned}
+    &\sigma_x''+K_x \sigma_x-\frac{\epsilon_{x,rms}^2}{\sigma_x^3}=\frac{\xi}{2(\sigma_x+\sigma_y)}\\
+    &\sigma_y''+K_y \sigma_y-\frac{\epsilon_{y,rms}^2}{\sigma_y^3}=\frac{\xi}{2(\sigma_x+\sigma_y)}
+    \end{aligned}
+\end{equation}
+But some non-linear parts of the force derived from Gaussian will cause the distribution deviate from being Gaussian, which we choose to ignore in Eq.\ref{1.127}.
+\par
+Besides, we want to give some detialed (or maybe tendious) discusssion here.
+For the KV distribution:
+\begin{equation}
+    \label{1.128}
+\begin{aligned}
+u &\equiv \frac{a p_x}{\epsilon_x}, \qquad
+v \equiv \frac{b p_y}{\epsilon_y}, \qquad
+C \equiv 1-\frac{x^2}{a^2}-\frac{y^2}{b^2}, \\
+\mathrm{d}p_x\,\mathrm{d}p_y
+&= \frac{\epsilon_x\epsilon_y}{ab}\,\mathrm{d}u\,\mathrm{d}v, \\[6pt]
+\psi(x,y)
+&= \int_{\mathbb{R}^2}
+   \psi(x,p_x,y,p_y)\,\mathrm{d}p_x\,\mathrm{d}p_y \\
+&= \frac{Qe\lambda}{\pi^2 ab}
+   \int_{\mathbb{R}^2}
+   \delta(u^2+v^2-C)\,\mathrm{d}u\,\mathrm{d}v \\
+&= \frac{Qe\lambda}{\pi^2 ab}
+   \int_0^{2\pi}\!\mathrm{d}\theta
+   \int_0^\infty \delta(r^2-C)\,r\,\mathrm{d}r \\
+&= \frac{Qe\lambda}{\pi ab}
+   \int_0^\infty \delta(t-C)\,\mathrm{d}t
+   \qquad (t=r^2) \\
+&= \frac{Qe\lambda}{\pi ab}\,
+   H\!\left(1-\frac{x^2}{a^2}-\frac{y^2}{b^2}\right).
+\end{aligned}
+\end{equation}
+Similarly, for the Gaussian distribution:
+\begin{equation}
+    \label{1.129}
+\begin{aligned}
+\psi(x,y)
+&= \int_{\mathbb{R}^2}
+   \psi(x,p_x,y,p_y)\,\mathrm{d}p_x\,\mathrm{d}p_y \\[4pt]
+&= \frac{Qe\lambda\beta_x\beta_y}
+        {4\pi^2\sigma_x^2\sigma_y^2}
+   \exp\!\left(-\frac{x^2}{2\sigma_x^2}
+               -\frac{y^2}{2\sigma_y^2}\right) \\
+&\quad \times
+   \int_{-\infty}^{\infty}
+   \exp\!\left(-\frac{\beta_x^2 p_x^2}{2\sigma_x^2}\right)
+   \mathrm{d}p_x
+   \int_{-\infty}^{\infty}
+   \exp\!\left(-\frac{\beta_y^2 p_y^2}{2\sigma_y^2}\right)
+   \mathrm{d}p_y \\[4pt]
+&= \frac{Qe\lambda\beta_x\beta_y}
+        {4\pi^2\sigma_x^2\sigma_y^2}
+   \exp\!\left(-\frac{x^2}{2\sigma_x^2}
+               -\frac{y^2}{2\sigma_y^2}\right)
+   \frac{\sqrt{2\pi}\,\sigma_x}{\beta_x}
+   \frac{\sqrt{2\pi}\,\sigma_y}{\beta_y} \\[4pt]
+&= \frac{Qe\lambda}{2\pi\sigma_x\sigma_y}
+   \exp\!\left(-\frac{x^2}{2\sigma_x^2}
+               -\frac{y^2}{2\sigma_y^2}\right).
+\end{aligned}
+\end{equation}
+to the electric fields:
+\begin{equation}
+    \label{1.130}
+\vec{E}_{\perp}(x,y)
+= \frac{1}{2\pi\epsilon_0}
+  \int_{\mathbb{R}^2}
+  \psi(x',y')\,
+  \frac{(x-x')\hat{x}+(y-y')\hat{y}}
+       {(x-x')^2+(y-y')^2}
+  \,\mathrm{d}x'\,\mathrm{d}y'
+\end{equation}
+\begin{equation}
+    \label{1.131}
+\begin{aligned}
+D_x &= \sigma_x^2+t, \qquad D_y = \sigma_y^2+t, \\[4pt]
+\vec{E}_\perp
+&= \frac{Qe\lambda}{4\pi\epsilon_0}
+   \int_0^\infty
+   \frac{\exp\!\left(-\dfrac{x^2}{2D_x}-\dfrac{y^2}{2D_y}\right)}
+        {\sqrt{D_xD_y}}
+   \left(\frac{x}{D_x}\hat{x}+\frac{y}{D_y}\hat{y}\right)
+   \,\mathrm{d}t \\[4pt]
+&\overset{|x|\ll\sigma_x,\;|y|\ll\sigma_y}{\simeq}
+   \frac{Qe\lambda}{4\pi\epsilon_0}
+   \int_0^\infty
+   \left(
+      \frac{x\,\hat{x}}{D_x^{3/2}D_y^{1/2}}
+      +\frac{y\,\hat{y}}{D_x^{1/2}D_y^{3/2}}
+   \right)\mathrm{d}t \\[4pt]
+&= \frac{Qe\lambda}{2\pi\epsilon_0(\sigma_x+\sigma_y)}
+   \left(\frac{x}{\sigma_x}\hat{x}+\frac{y}{\sigma_y}\hat{y}\right), \\[6pt]
+\vec{F}_\perp
+&= \frac{Qe}{\gamma^2}\vec{E}_\perp
+ \simeq \frac{Q^2e^2\lambda}
+              {2\pi\epsilon_0\gamma^2(\sigma_x+\sigma_y)}
+   \left(\frac{x}{\sigma_x}\hat{x}+\frac{y}{\sigma_y}\hat{y}\right).
+\end{aligned}
+\end{equation}
+Note that only $|x| \ll \sigma_X$ and $|y| \ll \sigma_y$, the linearization is satisfied. Otherwise a complicated integral need to be considered.
+
+\newpage
+\section{Summary for  Chatper I}
+\label{summaryI}
+In the first chapter, we mainly discuss the famous topic \textbf{Space Charge} simply with KV distribution and Gaussian distribution. Here, we use momemts to describe the beam distribution and derive the electric field without boundary or with simple boundary geometry.
+\par
+However, it is extremely diffcult and consuming computationally for calculating every particles in the beam so we use the envelope to describe the beam (in some degree the beta function in Courant-Snyder parameters) and give the frequency of + mode and - mode due to the coupling from \textbf{Space Charge}.
+\par
+With the well defined emittance (others: normalized, geometry), we can derive the envelope equations with any distributions (very probably with diffcult integral to solve), which helps us to have a intuition or picutre of how the beam involves with \textbf{Space Charge} (the strength is with respect to the dimensionless space charge parameter $\xi$).
+
+
+
+\chapter{Wake Fields and Impedances}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{comment}
+example for each section:
+\newpage
+\section{Transverse Envelope Growth with Space Charge with Numerical Simulation}
+\label{ex1.8}
+
+\par
+\vspace{1cm}
+\noindent\textbf{Sol:}
+\\
+
+\par
+\vspace{1cm}
+\noindent\textbf{Sol (b):}
+\\
+
+Eq.\ref{1.98}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{figures/1_6.png}
+\caption{Circuits of the ex1.6\cite{chao1993physics}}
+\label{ex_1_6}
+\end{figure}
+\\
+\end{comment}
+% ============================================================
+
+% Appendix
+% ============================================================
+
+\appendix
+
+\chapter{Important Formulae}
+
+% ------------------------------------------------------------
+
+\section{Maxwell's Equations and Constitutive Relations}
+
+In Si units, the Maxwell's equations is given by:
+
+\begin{gather}
+    \nabla \cdot \vec{E} = \frac{\rho}{\epsilon_0}
+\\
+    \nabla \cdot \vec{B} = 0
+\\
+    \nabla \cross \vec{E} = -\frac{\partial \vec{B}}{\partial t}
+\\
+    \nabla \cross \vec{B} = \mu_0 \left( \vec{J}  + \epsilon_0 \frac{\partial \vec{E}}{\partial t} \right)
+\end{gather}
+
+and the constitutive relations is given by:
+
+\begin{gather}
+    \vec{D}=\epsilon \vec{E}
+\\
+    \vec{B}=\mu \vec{H}
+\\
+    \vec{J}=\sigma \vec{E}
+\end{gather}
+
+% ------------------------------------------------------------
+
+% ============================================================
+% Bibliography
+% ============================================================
+
+\clearpage
+
+\printbibliography
+
+\end{document}
